@@ -1,0 +1,2 @@
+1. Task 1: Open a text file and print its content line by line using a loop.
+ Task 2: Count the number of lines in a file.

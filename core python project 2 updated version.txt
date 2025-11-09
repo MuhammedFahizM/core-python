@@ -1,0 +1,154 @@
+import re, copy, json
+
+Contacts = []
+
+class EmailContactManager:
+
+```
+def __init__(self):
+    pass
+
+def add_contact(self):
+    name = input("Enter your name: ")
+
+    email_pattern = r"^[\w\.-]+@[\w\.-]+\.\w+$"
+    email = input("Enter your email: ")
+
+    while not re.match(email_pattern,email):
+        print("Invalid email. Try again.")
+        email = input("Enter your email: ")
+
+    Contacts.append({"name": name, "email": email})
+    print("Contact added successfully.")
+
+def show_contacts(self):
+    if not Contacts:
+        print("No contacts found!")
+    else:
+        for i, contact in enumerate(Contacts, 1):
+            print(f"{i}. {contact['name']} - {contact['email']}")
+
+def copy_contact(self):
+    while True:
+        option = input("Do you want Shallow copy or Deep copy? (S or D): ").lower()
+
+        if option == "s":
+            shallow_copied_list = copy.copy(Contacts)
+            print("Shallow Copy created:")
+            for i, contact in enumerate(shallow_copied_list, 1):
+                print(f"{i}. {contact['name']} - {contact['email']}")
+            break
+
+        elif option == "d":
+            deep_copied_list = copy.deepcopy(Contacts)
+            print("Deep Copy created:")
+            for i, contact in enumerate(deep_copied_list, 1):
+                print(f"{i}. {contact['name']} - {contact['email']}")
+            break
+
+        else:
+            print("Invalid Choice, Please type S or D")
+
+def modify_contact(self):
+    if not Contacts:
+        print("No contacts to modify.")
+        return
+
+    self.show_contacts()
+    try:
+        index = int(input("Enter the number of the contact to modify: ")) - 1
+        if index < 0 or index >= len(Contacts):
+            print("Invalid contact number.")
+            return
+    except ValueError:
+        print("Please enter a valid number.")
+        return
+
+    name = input("Enter new name (leave blank to keep current): ")
+    email = input("Enter new email (leave blank to keep current): ")
+
+    email_pattern = r"^[\w\.-]+@[\w\.-]+\.\w+$"
+    if email and not re.match(email_pattern, email):
+        print("Invalid email format. Keeping old email.")
+        email = Contacts[index]["email"]
+
+    if name:
+        Contacts[index]["name"] = name
+    if email:
+        Contacts[index]["email"] = email
+
+    print("Contact updated successfully!")
+
+def delete_contact(self):
+    if not Contacts:
+        print("No contacts to delete.")
+        return
+
+    self.show_contacts()
+    try:
+        index = int(input("Enter the number of the contact to delete: ")) - 1
+        if index < 0 or index >= len(Contacts):
+            print("Invalid contact number.")
+            return
+    except ValueError:
+        print("Please enter a valid number.")
+        return
+
+    removed = Contacts.pop(index)
+    print(f"Contact {removed['name']} removed successfully!")
+
+def save_contacts(self, filename="contacts.json"):
+    with open(filename, "w") as f:
+        json.dump(Contacts, f)
+    print(f"Contacts saved to {filename}.")
+
+def load_contacts(self, filename="contacts.json"):
+    global Contacts
+    try:
+        with open(filename, "r") as f:
+            Contacts = json.load(f)
+        print(f"Contacts loaded from {filename}.")
+    except FileNotFoundError:
+        print(f"No saved contacts found in {filename}. Starting fresh.")
+```
+
+manager = EmailContactManager()
+manager.load_contacts()
+
+while True:
+try:
+choice = int(input("""
+CHOOSE YOUR SETTINGS:-
+
+1. Add Contact
+2. Show Contacts
+3. Copy Contacts
+4. Modify Contact
+5. Delete Contact
+6. Save Contacts
+7. Exit
+
+Enter your choice (1-7): """))
+except ValueError:
+print("Invalid input! Please enter a number between 1 and 7.")
+continue
+
+```
+if choice == 1:
+    manager.add_contact()
+elif choice == 2:
+    manager.show_contacts()
+elif choice == 3:
+    manager.copy_contact()
+elif choice == 4:
+    manager.modify_contact()
+elif choice == 5:
+    manager.delete_contact()
+elif choice == 6:
+    manager.save_contacts()
+elif choice == 7:
+    print("Exiting...")
+    break
+else:
+    print("Invalid choice. Please select 1-7.")
+```
